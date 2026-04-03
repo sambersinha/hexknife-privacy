@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HexKnife – Privacy Policy</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+    :root {
+      --bg:       #0A0A0F;
+      --surface:  #12121A;
+      --border:   #1E1E2E;
+      --accent:   #F5C842;
+      --accent2:  #FF4F4F;
+      --text:     #D8D4CC;
+      --muted:    #5A5670;
+      --hex:      rgba(245,200,66,0.06);
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* Hex grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100' viewBox='0 0 56 100'%3E%3Cpath d='M28 2 L54 17 L54 47 L28 62 L2 47 L2 17 Z' fill='none' stroke='rgba(245,200,66,0.05)' stroke-width='1'/%3E%3Cpath d='M28 52 L54 67 L54 97 L28 112 L2 97 L2 67 Z' fill='none' stroke='rgba(245,200,66,0.05)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 56px 100px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 60px 24px 100px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 52px;
+    }
+
+    .hex-logo {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Title block */
+    .title-block {
+      border-left: 3px solid var(--accent);
+      padding-left: 20px;
+      margin-bottom: 40px;
+    }
+
+    .title-block h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .last-updated {
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      margin-top: 6px;
+      text-transform: uppercase;
+    }
+
+    /* Intro callout */
+    .callout {
+      background: var(--hex);
+      border: 1px solid rgba(245,200,66,0.18);
+      border-radius: 8px;
+      padding: 20px 24px;
+      margin-bottom: 44px;
+      font-size: 13px;
+      color: #a8a0b8;
+      line-height: 1.8;
+    }
+
+    .callout strong {
+      color: var(--accent);
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .section-num {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 2px;
+      background: rgba(245,200,66,0.1);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: 4px;
+      padding: 2px 8px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .section h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .section p {
+      color: #9990a8;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .section ul {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .section ul li {
+      color: #9990a8;
+      font-size: 13px;
+      padding: 5px 0 5px 20px;
+      position: relative;
+    }
+
+    .section ul li::before {
+      content: '›';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section ul li strong {
+      color: var(--text);
+    }
+
+    /* Green highlight */
+    .safe-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(80,200,120,0.07);
+      border: 1px solid rgba(80,200,120,0.2);
+      border-radius: 6px;
+      padding: 10px 16px;
+      font-size: 12px;
+      color: #5ec880;
+      margin: 8px 0 16px;
+    }
+
+    .safe-note::before {
+      content: '✓';
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 8px 0 36px;
+    }
+
+    /* Contact card */
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      margin-top: 48px;
+    }
+
+    .contact-card h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .contact-card p {
+      color: #9990a8;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      padding: 8px 14px;
+      background: rgba(245,200,66,0.06);
+      border: 1px solid rgba(245,200,66,0.2);
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 60px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <div class="header">
+      <svg class="hex-logo" viewBox="0 0 52 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M26 2 L50 16 L50 44 L26 58 L2 44 L2 16 Z" fill="rgba(245,200,66,0.1)" stroke="#F5C842" stroke-width="1.5"/>
+        <path d="M26 14 L26 46 M18 19 L34 41 M34 19 L18 41" stroke="#F5C842" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+        <circle cx="26" cy="30" r="3" fill="#F5C842"/>
+      </svg>
+      <div class="brand">
+        <div class="brand-name">HexKnife</div>
+        <div class="brand-sub">Arcade · iOS Game</div>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <div class="title-block">
+      <h1>Privacy Policy</h1>
+      <div class="last-updated">Last updated: April 3, 2026</div>
+    </div>
+
+    <!-- Intro -->
+    <div class="callout">
+      <strong>HexKnife is a simple arcade game.</strong> It doesn't require an account, doesn't connect to the internet during gameplay, and doesn't collect your personal data. This policy explains exactly what happens (and doesn't happen) with your information.
+    </div>
+
+    <!-- Sections -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">01</span>
+        <h2>Information We Collect</h2>
+      </div>
+      <div class="safe-note">HexKnife collects no personal information.</div>
+      <p>The game does not ask for your name, email address, location, or any other identifying information. No account is required to play.</p>
+      <p>Game progress (high scores, level completion) is stored locally on your device only, using Apple's standard GameKit or local storage. This data never leaves your device.</p>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">02</span>
+        <h2>Internet &amp; Network Access</h2>
+      </div>
+      <p>HexKnife does not make network requests during gameplay. There are no ads, no analytics SDKs, and no third-party trackers embedded in the app.</p>
+      <p>The only network activity that may occur is Apple's standard StoreKit communication if you make an in-app purchase, which is handled entirely by Apple.</p>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">03</span>
+        <h2>In-App Purchases</h2>
+      </div>
+      <p>HexKnife may offer optional in-app purchases (e.g. unlocking content or removing limits). All purchases are processed entirely by Apple via StoreKit. We do not receive, store, or process any payment or financial information.</p>
+      <p>For Apple's data practices on purchases, see <a href="https://www.apple.com/legal/privacy/" target="_blank" style="color:var(--accent);text-decoration:none;">Apple's Privacy Policy</a>.</p>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">04</span>
+        <h2>Game Center &amp; Apple Services</h2>
+      </div>
+      <p>If Game Center is supported, leaderboard data is handled by Apple under their own privacy policy. We do not have access to your Apple ID or Game Center profile.</p>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">05</span>
+        <h2>Children's Privacy</h2>
+      </div>
+      <p>HexKnife is suitable for general audiences and does not knowingly collect personal information from anyone, including children under 13. Because the game collects no data at all, it is inherently safe for all age groups.</p>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">06</span>
+        <h2>Third-Party Services</h2>
+      </div>
+      <p>HexKnife does not integrate any third-party analytics, advertising, or tracking SDKs. The only third-party service involved is Apple (for the App Store, StoreKit, and optionally Game Center).</p>
+    </div>
+
+    <hr class="divider"/>
+
+    <div class="section">
+      <div class="section-header">
+        <span class="section-num">07</span>
+        <h2>Changes to This Policy</h2>
+      </div>
+      <p>If this policy ever changes, the updated version will be published at this URL with a new effective date. We encourage you to check back periodically, though changes are unlikely given the minimal data footprint of the game.</p>
+    </div>
+
+    <!-- Contact -->
+    <div class="contact-card">
+      <h2>08 · Contact</h2>
+      <p>Questions about this policy? Reach out at:</p>
+      <div class="contact-email">amber.sinha [at] ymail.com</div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <span>© 2026 Amber Sinha · All rights reserved</span>
+      <span>HexKnife · iOS</span>
+    </footer>
+
+  </div>
+</body>
+</html>
